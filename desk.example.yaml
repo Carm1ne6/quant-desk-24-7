@@ -1,0 +1,45 @@
+# Quant Desk 24/7 settings. Copy to desk.yaml, or let `qdesk init` write it.
+# qdesk reads desk.yaml from the folder you run it in. Without the file it uses these defaults.
+# Format: nested `key: value`, lists as [a, b], comments with #. No tabs.
+
+desk:
+  root: .desk                  # where every file the desk writes lives
+
+market:
+  source: synthetic            # synthetic (offline, planted edges) | binance (public data, no key) | yfinance
+  symbols: []                  # [] = the source's default universe, e.g. [BTCUSDT, ETHUSDT, SOLUSDT] or [SPY, QQQ, TLT, GLD]
+  interval: 1d                 # binance only; the strategies are daily
+  seed: 7                      # synthetic only
+
+paper:
+  broker: paper                # paper (built-in simulator) | alpaca-paper (keys from ALPACA_API_KEY / ALPACA_SECRET_KEY)
+  capital: 10000               # simulated dollars
+
+research:
+  strategies: all              # all, or a list: [aqr-tsmom, turtle-trading]
+  fee_bps: 5                   # per unit of turnover
+  slip_bps: 5                  # per unit of turnover
+  validator_cost_mult: 1.5     # the Validator re-tests at this multiple of costs (never below 1)
+  jane_street_gate: true       # true: only strategies the human cleared with `qdesk clear` reach paper
+
+portfolio:
+  target_vol: 0.12             # annual volatility target of the whole book
+  cap: 0.30                    # max share of the book per strategy
+  corr_merge: 0.7              # strategies more correlated than this count as one bet
+
+risk:                          # limits live in code (qdesk/risk.py). Values here can only be STRICTER.
+  max_dd: 0.15                 # drawdown throttle: size x max(0, 1 - drawdown / max_dd); flat at max_dd
+  daily_loss: 0.02             # down this much today: no new risk until tomorrow
+  max_gross: 1.0               # total exposure cap, x equity
+  stale_hours: 72              # no new risk in a market whose last price is older than this
+
+schedule:                      # the desk process (qdesk run / qdesk start)
+  scout_every_min: 60
+  researcher_at_utc: "22:00"
+  validator_every_hours: 6
+  trade_every_min: 15          # portfolio -> risk -> execution
+  briefs_at: ["07:30", "16:30"]
+  briefs_tz: America/New_York
+
+tradingview:
+  dir: .desk/packets           # where `qdesk packets serve` saves gpt-6.3-astra/v1 packets

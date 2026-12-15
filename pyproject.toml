@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quant-desk-24-7"
+version = "0.1.0"
+description = "A 24/7 hedge fund research desk: published fund strategies, a 7-test robustness gate, a critic that tries to kill every survivor, and a paper account."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md"]
+authors = [{ name = "Carm1ne6" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.23",
+    "pandas>=2.0",
+]
+keywords = ["quant", "backtest", "trading", "deflated-sharpe", "paper-trading", "agents"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+
+[project.optional-dependencies]
+live = ["requests>=2.28", "yfinance>=0.2.40"]
+binance = ["requests>=2.28"]
+alpaca = ["requests>=2.28"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+qdesk = "qdesk.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Carm1ne6/quant-desk-24-7"
+Source = "https://github.com/Carm1ne6/quant-desk-24-7"
+
+[tool.setuptools.packages.find]
+include = ["qdesk*"]
+
+[tool.setuptools.package-data]
+qdesk = ["*.md", "**/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
