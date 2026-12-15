@@ -202,6 +202,22 @@ STRATEGY | SURVIVES or DIES | SHARPE IS / OOS | MAX DD | DSR | WHAT KILLED IT
 The Critic Bot reruns the PR's code and comments `CRITIC | AGREE or DISAGREE | flaw | test`. A human merges.
 Put `night.sh` in cron and it runs every night.
 
+### The self-improving night
+
+Every kill is written down and becomes the next night's work. The desk keeps one **journal**, a GitHub issue
+with the label `journal`; the Critic comments every `DISAGREE` on it and the Validator every demotion. With
+`PROMPT=improve`, Astra follows [`astra/prompts/improve.md`](astra/prompts/improve.md): read the last 7 days of
+the journal, turn every kill into a test for tonight, sweep, pick the setting whose **worst** neighbour (x0.5 and
+x1.5 of each setting) is best instead of the best Sharpe, attack it with tonight's tests, take one shot at the
+locked years, open the PR and write tonight's lesson back to the journal.
+
+```bash
+gh label create journal --description "the desk's kills, one line each" 2>/dev/null
+gh issue create --label journal --title "Journal" --body "CRITIC and VALIDATOR lines, one per kill."
+# crontab -e: every night at 22:00 UTC
+0 22 * * * cd ~/quant-desk-24-7 && PROMPT=improve ASTRA_EFFORT=persistent ./astra/night.sh
+```
+
 ## The strategies
 
 Each one is a pure function from prices to target weights, rebuilt from its source, with the source's own words

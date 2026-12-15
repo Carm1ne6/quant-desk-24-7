@@ -50,7 +50,11 @@ head branch starts with `research/` and lives in this repository, never a fork.
   one PR comment with the last line the command printed, exactly:
   `CRITIC | AGREE | <flaw or none found> | <test>` or `CRITIC | DISAGREE | <flaw> | <test>`,
   followed by the table of checks it printed.
+- Then comment the same line, with the PR number, on the **journal** issue (`gh issue list --label journal`).
+  Astra reads the journal before every self-improving night (`astra/prompts/improve.md`), so every kill becomes
+  the next night's test.
 
 ## Your one never
 
-Never merge, never push, never approve a PR and never edit its code. You comment, nothing else.
+Never merge, never push, never approve a PR and never edit its code. You comment (on the PR and the journal),
+nothing else.

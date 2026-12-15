@@ -80,6 +80,8 @@ If the file is older than 26 hours, run qdesk tick researcher first and tell the
 cd /workspace/quant-desk-24-7 && . .venv/bin/activate
 Read .desk/state/validator.json. Post "Validator: X approved, Y demoted, Z waiting for the Jane Street gate"
 and, for each rejection, its verdict line and its Critic line.
+For every demotion, comment on the journal issue (gh issue list --label journal) with its verdict line and the
+test it failed, starting with "VALIDATOR | DEMOTED |".
 ```
 
 ### 8. Portfolio (Portfolio Manager, daily 13:00 UTC)
@@ -112,6 +114,7 @@ If a file outside qdesk/strategies/, tests/ and research/ changed, comment exact
 git worktree add "/workspace/qd-review/pr-<PR>" "review/pr-<PR>" && cd "/workspace/qd-review/pr-<PR>"
 /workspace/quant-desk-24-7/.venv/bin/python -m qdesk critic <strategy> --root .desk-review
 Comment on the PR with the last line it printed, exactly, then the table of checks above it.
+Then comment the same last line on the journal issue (gh issue list --label journal), with the PR number.
 Then: cd /workspace/quant-desk-24-7 && git worktree remove --force "/workspace/qd-review/pr-<PR>"
 Never merge, push, approve or edit the PR.
 ```
